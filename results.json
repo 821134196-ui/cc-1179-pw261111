@@ -1,0 +1,676 @@
+[
+  {
+    "id": "S1-baseline",
+    "title": "基线：无故障",
+    "desc": "两条路径均正常，全程不应发生任何切换，作为对照组。",
+    "runs": [
+      {
+        "policy": "fail-count",
+        "correct": true,
+        "finish_time": 60.5,
+        "switches": 0,
+        "switch_events": [],
+        "blocked_switch_requests": 0,
+        "resend_events": 0,
+        "resend_bytes": 0,
+        "receiver_duplicate_chunks": 0,
+        "duplicate_acks": 0,
+        "probe_ok": 29,
+        "probe_slow": 0,
+        "probe_timeouts": 0,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 240,
+            "bytes": 2400,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 240,
+            "bytes": 240,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2700,
+        "total_link_msgs": 540,
+        "dropped_msgs": 0,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "unknown",
+            "last_rtt": null,
+            "timeouts": 0,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      },
+      {
+        "policy": "progress",
+        "correct": true,
+        "finish_time": 60.5,
+        "switches": 0,
+        "switch_events": [],
+        "blocked_switch_requests": 0,
+        "resend_events": 0,
+        "resend_bytes": 0,
+        "receiver_duplicate_chunks": 0,
+        "duplicate_acks": 0,
+        "probe_ok": 29,
+        "probe_slow": 0,
+        "probe_timeouts": 0,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 240,
+            "bytes": 2400,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 240,
+            "bytes": 240,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2700,
+        "total_link_msgs": 540,
+        "dropped_msgs": 0,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "unknown",
+            "last_rtt": null,
+            "timeouts": 0,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "S2-primary-jitter",
+    "title": "主路径短抖动（只慢不丢）",
+    "desc": "A 正向在 [10,12) 额外滞后 1.5 拍，数据最终全部送达。失败次数策略会被连续 RTO 骗走再切回；进度策略看到前沿最终推进，不切换。",
+    "runs": [
+      {
+        "policy": "fail-count",
+        "correct": true,
+        "finish_time": 62.0,
+        "switches": 2,
+        "switch_events": [
+          {
+            "at": 12.5,
+            "from": "A",
+            "to": "B",
+            "reason": "rto-stall"
+          },
+          {
+            "at": 16.0,
+            "from": "B",
+            "to": "A",
+            "reason": "probe-recovered"
+          }
+        ],
+        "blocked_switch_requests": 0,
+        "resend_events": 12,
+        "resend_bytes": 120,
+        "receiver_duplicate_chunks": 12,
+        "duplicate_acks": 12,
+        "probe_ok": 30,
+        "probe_slow": 0,
+        "probe_timeouts": 0,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 238,
+            "bytes": 2362,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 238,
+            "bytes": 238,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 45,
+            "bytes": 189,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 44,
+            "bytes": 44,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2833,
+        "total_link_msgs": 565,
+        "dropped_msgs": 0,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      },
+      {
+        "policy": "progress",
+        "correct": true,
+        "finish_time": 62.0,
+        "switches": 0,
+        "switch_events": [],
+        "blocked_switch_requests": 0,
+        "resend_events": 8,
+        "resend_bytes": 80,
+        "receiver_duplicate_chunks": 8,
+        "duplicate_acks": 8,
+        "probe_ok": 30,
+        "probe_slow": 0,
+        "probe_timeouts": 0,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 248,
+            "bytes": 2480,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 248,
+            "bytes": 248,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 31,
+            "bytes": 31,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2789,
+        "total_link_msgs": 557,
+        "dropped_msgs": 0,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "unknown",
+            "last_rtt": null,
+            "timeouts": 0,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "S3-blackhole-false-recovery",
+    "title": "单向失联 + 假性恢复",
+    "desc": "A 正向 [12,22) 黑洞，[22,26) 短暂恢复（假性恢复，4 拍），[26,38) 再次黑洞，之后真正恢复。失败次数策略每次探活成功就切回，探活恰好落在假性恢复窗口，被反复骗回去；进度策略要求稳定满 holddown 才切回，一次都不被骗。",
+    "runs": [
+      {
+        "policy": "fail-count",
+        "correct": true,
+        "finish_time": 66.5,
+        "switches": 6,
+        "switch_events": [
+          {
+            "at": 14.5,
+            "from": "A",
+            "to": "B",
+            "reason": "rto-stall"
+          },
+          {
+            "at": 24.0,
+            "from": "B",
+            "to": "A",
+            "reason": "probe-recovered"
+          },
+          {
+            "at": 28.5,
+            "from": "A",
+            "to": "B",
+            "reason": "rto-stall"
+          },
+          {
+            "at": 30.0,
+            "from": "B",
+            "to": "A",
+            "reason": "probe-recovered"
+          },
+          {
+            "at": 32.5,
+            "from": "A",
+            "to": "B",
+            "reason": "rto-stall"
+          },
+          {
+            "at": 40.0,
+            "from": "B",
+            "to": "A",
+            "reason": "probe-recovered"
+          }
+        ],
+        "blocked_switch_requests": 0,
+        "resend_events": 36,
+        "resend_bytes": 360,
+        "receiver_duplicate_chunks": 8,
+        "duplicate_acks": 8,
+        "probe_ok": 26,
+        "probe_slow": 0,
+        "probe_timeouts": 6,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 172,
+            "bytes": 1684,
+            "dropped": 34
+          },
+          "A.rev": {
+            "msgs": 172,
+            "bytes": 172,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 103,
+            "bytes": 823,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 103,
+            "bytes": 103,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2782,
+        "total_link_msgs": 550,
+        "dropped_msgs": 34,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 6,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      },
+      {
+        "policy": "progress",
+        "correct": true,
+        "finish_time": 63.5,
+        "switches": 2,
+        "switch_events": [
+          {
+            "at": 15.5,
+            "from": "A",
+            "to": "B",
+            "reason": "rto-stall"
+          },
+          {
+            "at": 46.0,
+            "from": "B",
+            "to": "A",
+            "reason": "probe-recovered"
+          }
+        ],
+        "blocked_switch_requests": 0,
+        "resend_events": 16,
+        "resend_bytes": 160,
+        "receiver_duplicate_chunks": 4,
+        "duplicate_acks": 4,
+        "probe_ok": 22,
+        "probe_slow": 0,
+        "probe_timeouts": 9,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 127,
+            "bytes": 1207,
+            "dropped": 21
+          },
+          "A.rev": {
+            "msgs": 127,
+            "bytes": 127,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 139,
+            "bytes": 1255,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 139,
+            "bytes": 139,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2728,
+        "total_link_msgs": 532,
+        "dropped_msgs": 21,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 9,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "S4-slow-backup-probe",
+    "title": "备用路径探活过慢但存活 + 主路径轻抖动",
+    "desc": "B 正向 [3,19) 额外滞后 1 拍，探活 RTT 偏大（2 拍，超过慢阈值 1.5 但未超 deadline 3）且始终有应答；A 在 [10,11) 轻微滞后 0.7 拍，仅触发一次 RTO。探活慢不得被记为 B 已断，业务路径也未真正断开，两种策略都应零切换，且 B 的探活统计里能看到 slow 标记。",
+    "runs": [
+      {
+        "policy": "fail-count",
+        "correct": true,
+        "finish_time": 61.5,
+        "switches": 0,
+        "switch_events": [],
+        "blocked_switch_requests": 0,
+        "resend_events": 4,
+        "resend_bytes": 40,
+        "receiver_duplicate_chunks": 4,
+        "duplicate_acks": 4,
+        "probe_ok": 30,
+        "probe_slow": 8,
+        "probe_timeouts": 0,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 244,
+            "bytes": 2440,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 244,
+            "bytes": 244,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2744,
+        "total_link_msgs": 548,
+        "dropped_msgs": 0,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "unknown",
+            "last_rtt": null,
+            "timeouts": 0,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 8
+          }
+        }
+      },
+      {
+        "policy": "progress",
+        "correct": true,
+        "finish_time": 61.5,
+        "switches": 0,
+        "switch_events": [],
+        "blocked_switch_requests": 0,
+        "resend_events": 4,
+        "resend_bytes": 40,
+        "receiver_duplicate_chunks": 4,
+        "duplicate_acks": 4,
+        "probe_ok": 30,
+        "probe_slow": 8,
+        "probe_timeouts": 0,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 244,
+            "bytes": 2440,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 244,
+            "bytes": 244,
+            "dropped": 0
+          },
+          "B.fwd": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 30,
+            "bytes": 30,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2744,
+        "total_link_msgs": 548,
+        "dropped_msgs": 0,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "unknown",
+            "last_rtt": null,
+            "timeouts": 0,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "S5-reverse-blackhole",
+    "title": "反向链路黑洞（ACK 丢失，数据可达）",
+    "desc": "A 反向 [10,20) 丢弃所有 ACK：接收端实际在收数据，发送端却看不到任何进度。两种策略都会保守切换，正确性靠去重与“只重发无回执块”保证，但会产生重复流量——这是无反向信号时的固有代价，用于暴露机制边界。",
+    "runs": [
+      {
+        "policy": "fail-count",
+        "correct": true,
+        "finish_time": 62.5,
+        "switches": 2,
+        "switch_events": [
+          {
+            "at": 11.5,
+            "from": "A",
+            "to": "B",
+            "reason": "rto-stall"
+          },
+          {
+            "at": 22.0,
+            "from": "B",
+            "to": "A",
+            "reason": "probe-recovered"
+          }
+        ],
+        "blocked_switch_requests": 0,
+        "resend_events": 12,
+        "resend_bytes": 120,
+        "receiver_duplicate_chunks": 12,
+        "duplicate_acks": 4,
+        "probe_ok": 26,
+        "probe_slow": 0,
+        "probe_timeouts": 4,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 214,
+            "bytes": 2086,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 202,
+            "bytes": 202,
+            "dropped": 12
+          },
+          "B.fwd": {
+            "msgs": 69,
+            "bytes": 465,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 69,
+            "bytes": 69,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2822,
+        "total_link_msgs": 554,
+        "dropped_msgs": 12,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 4,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      },
+      {
+        "policy": "progress",
+        "correct": true,
+        "finish_time": 63.5,
+        "switches": 2,
+        "switch_events": [
+          {
+            "at": 12.5,
+            "from": "A",
+            "to": "B",
+            "reason": "rto-stall"
+          },
+          {
+            "at": 28.0,
+            "from": "B",
+            "to": "A",
+            "reason": "probe-recovered"
+          }
+        ],
+        "blocked_switch_requests": 0,
+        "resend_events": 16,
+        "resend_bytes": 160,
+        "receiver_duplicate_chunks": 16,
+        "duplicate_acks": 4,
+        "probe_ok": 28,
+        "probe_slow": 0,
+        "probe_timeouts": 3,
+        "link_stats": {
+          "A.fwd": {
+            "msgs": 200,
+            "bytes": 1928,
+            "dropped": 0
+          },
+          "A.rev": {
+            "msgs": 185,
+            "bytes": 185,
+            "dropped": 15
+          },
+          "B.fwd": {
+            "msgs": 87,
+            "bytes": 663,
+            "dropped": 0
+          },
+          "B.rev": {
+            "msgs": 87,
+            "bytes": 87,
+            "dropped": 0
+          }
+        },
+        "total_link_bytes": 2863,
+        "total_link_msgs": 559,
+        "dropped_msgs": 15,
+        "final_seq_len": 2400,
+        "probe_end_state": {
+          "A": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 3,
+            "slow_count": 0
+          },
+          "B": {
+            "status": "ok",
+            "last_rtt": 1.0,
+            "timeouts": 0,
+            "slow_count": 0
+          }
+        }
+      }
+    ]
+  }
+]
